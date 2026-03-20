@@ -48,43 +48,30 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     });
 
-    const projectsGrid = document.querySelector('.projects-grid');
-    const projectCards = document.querySelectorAll('.project-card');
-    const prevBtn = document.querySelector('.carousel-btn-prev');
-    const nextBtn = document.querySelector('.carousel-btn-next');
-    
-    let currentIndex = 0;
-    const totalProjects = projectCards.length;
-    
-    function updateCarousel() {
-        if (projectsGrid && projectCards.length > 0) {
-            const cardWidth = 300;
-            const gap = 24;
-            const offset = currentIndex * (cardWidth + gap);
-            projectsGrid.style.transform = `translateX(-${offset}px)`;
-        }
-        
-        prevBtn.disabled = currentIndex === 0;
-        nextBtn.disabled = currentIndex >= totalProjects - 3;
-    }
-    
-    prevBtn.addEventListener('click', function() {
-        if (currentIndex > 0) {
-            currentIndex--;
-            updateCarousel();
+    // Initialize Swiper for projects carousel
+    const projectsSwiper = new Swiper('.projects-swiper', {
+        slidesPerView: 3,
+        spaceBetween: 24,
+        centeredSlides: false,
+        navigation: {
+            nextEl: '.swiper-button-next',
+            prevEl: '.swiper-button-prev',
+        },
+        breakpoints: {
+            320: {
+                slidesPerView: 1,
+                spaceBetween: 20
+            },
+            640: {
+                slidesPerView: 2,
+                spaceBetween: 20
+            },
+            1024: {
+                slidesPerView: 3,
+                spaceBetween: 24
+            }
         }
     });
-    
-    nextBtn.addEventListener('click', function() {
-        if (currentIndex < totalProjects - 3) {
-            currentIndex++;
-            updateCarousel();
-        }
-    });
-    
-    updateCarousel();
-    
-    window.addEventListener('resize', updateCarousel);
 
     const hamburger = document.querySelector('.hamburger');
     const navMenu = document.querySelector('.nav-menu');

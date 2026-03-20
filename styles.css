@@ -806,66 +806,64 @@ body.dark-mode .about-text p {
     border-top: 4px solid var(--border-color);
 }
 
-.projects-carousel {
+.projects-swiper {
     position: relative;
-    max-width: 1000px;
     margin: 0 auto;
     padding: 0 60px;
-    perspective: 1000px;
 }
 
-.projects-slider {
-    overflow: hidden;
+.container {
     position: relative;
-    width: 100%;
 }
 
-.carousel-btn {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 45px;
-    height: 45px;
+.swiper-slide {
+    width: 300px;
+    height: auto;
+}
+
+.swiper-button-prev,
+.swiper-button-next {
+    position: absolute !important;
+    width: 45px !important;
+    height: 45px !important;
     background-color: var(--accent-color);
     border: 3px solid var(--border-color);
     color: var(--text-primary);
-    font-size: 1.2rem;
-    cursor: pointer;
-    z-index: 10;
     box-shadow: var(--shadow);
-    transition: none;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    border-radius: 0;
+    margin-top: 0 !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    z-index: 100;
 }
 
-.carousel-btn:hover {
+.swiper-button-prev {
+    left: 0 !important;
+}
+
+.swiper-button-next {
+    right: 0 !important;
+}
+
+.swiper-button-prev:hover,
+.swiper-button-next:hover {
+    transform: translateY(-50%) !important;
+}
+
+.swiper-button-prev:after,
+.swiper-button-next:after {
+    font-size: 1rem !important;
+    font-weight: bold;
+    color: var(--text-primary);
+}
+
+.swiper-button-prev:hover,
+.swiper-button-next:hover {
     background-color: var(--primary-color);
-    transform: translateY(-50%) scale(1.1);
 }
 
-.carousel-btn-prev {
-    left: 0;
-}
-
-.carousel-btn-next {
-    right: 0;
-}
-
-.carousel-btn:disabled {
-    opacity: 0.3;
-    cursor: not-allowed;
-}
-
-.carousel-btn:disabled:hover {
-    background-color: var(--accent-color);
-    transform: translateY(-50%);
-}
-
-.projects-grid {
-    display: flex;
-    transition: transform 0.5s ease;
-    gap: 1.5rem;
+.swiper-button-disabled {
+    opacity: 0.3 !important;
 }
 
 .project-card {
@@ -876,7 +874,10 @@ body.dark-mode .about-text p {
     box-shadow: var(--shadow);
     transition: none;
     width: 300px;
+    height: 100%;
     flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
 }
 
 .project-card:hover {
@@ -901,6 +902,9 @@ body.dark-mode .about-text p {
 
 .project-content {
     padding: 1.25rem;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
 }
 
 .project-category {
@@ -933,7 +937,8 @@ body.dark-mode .about-text p {
     display: flex;
     flex-wrap: wrap;
     gap: 0.5rem;
-    margin-bottom: 1rem;
+    margin-top: auto;
+    margin-bottom: 0;
 }
 
 .tag {
